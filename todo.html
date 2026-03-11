@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Todo App</title>
+		<style>
+			li {
+				cursor: pointer;
+			}
+			body {
+				background-color: #232323;
+				color: #fff;
+				justify-content: center;
+			}
+			input {
+				padding: 10px;
+				margin: 5px;
+				border-radius: 5px;
+				border: none;
+				width: 200px;
+				font-size: 15px;
+			}
+			button {
+				padding: 10px;
+				margin: 5px;
+				border-radius: 5px;
+				background-color: #4caf50;
+				color: #fff;
+			}
+			h1 {
+				color: #fff;
+				font-size: 20px;
+			}
+		</style>
+	</head>
+	<body>
+		<h1>Todo App</h1>
+		<input type="text" id="todoInput" />
+		<button onclick="addTodo()">Add Todo</button>
+		<ul id="todoList"></ul>
+		<script>
+			function addTodo() {
+				const todoInput = document.getElementById("todoInput");
+				const todoList = document.getElementById("todoList");
+				const todo = todoInput.value;
+				const todoItem = document.createElement("li");
+				todoItem.innerText = todo;
+				todoList.appendChild(todoItem);
+				todoInput.value = "";
+			}
+
+			todoList.addEventListener("click", function (e) {
+				if (e.target.tagName === "LI") {
+					deleteTodo(e.target);
+				}
+			});
+
+			function deleteTodo(todoItem) {
+				const todoList = document.getElementById("todoList");
+				todoList.removeChild(todoItem);
+			}
+		</script>
+	</body>
+</html>
